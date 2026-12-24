@@ -32,3 +32,13 @@ jobs:
         shell: bash
         env:
           PYTHONUTF8: 1
+      - name: Start the plugin with a PATH that has no node
+        if: runner.os != 'Windows'
+        run: python3 tests/launch.py short
+      - name: PowerShell with the default policy of a Windows PC (scripts are not allowed)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          powershell -NoProfile -ExecutionPolicy Restricted -Command "Get-ExecutionPolicy; npx -y hyperseven-office new a.docx; exit $LASTEXITCODE"
+          echo npx: %ERRORLEVEL%
+          powershell -NoProfile -ExecutionPolicy Restricted -Command "npx.cmd -y hyperseven-office new b.docx; exit $LASTEXITCODE"

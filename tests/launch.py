@@ -1,10 +1,12 @@
 """Starts the plugin's launcher and asks it for its tools. Usage: python3 launch.py [status]
-With "status" it expects the fallback that only says what to install."""
-import json, subprocess, sys, threading
+With "status" it expects the fallback that only says what to install.
+With "short" it starts node by its full path and passes a PATH without node, as some clients do."""
+import json, os, shutil, subprocess, sys, threading
 from pathlib import Path
 
 js = Path(__file__).resolve().parent.parent / "plugins/hyperseven-office/scripts/launch.mjs"
-p = subprocess.Popen(["node", str(js)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8")
+env = dict(os.environ, PATH="/usr/bin:/bin") if "short" in sys.argv else None
+p = subprocess.Popen([shutil.which("node"), str(js)], env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8")
 threading.Timer(120, p.kill).start()
 
 
@@ -28,4 +30,4 @@ if "status" in sys.argv:
 else:
     assert "office_apply" in tools and "office_diff" in tools, tools
 p.stdin.close(); p.kill(); print("ok"); sys.stdout.flush()
-import os; os._exit(0)
+os._exit(0)

@@ -40,13 +40,15 @@ ditto -x -k office.zip /Applications
 
 Our site answers 403 to Python's built-in `urllib`. The version file is also at https://dongyoun.github.io/sejong/latest.json.
 
-The npm command finds the app by itself. The app also has the command line inside. Without Node.js, use this path in place of `npx -y hyperseven-office`:
+The npm command finds the app by itself, except when it came from the Microsoft Store. The app also has the command line inside. Without Node.js, use this path in place of `npx -y hyperseven-office`:
 
 - macOS: `"/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"`
 - Windows: `"%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd"`
 - Windows, installed from the Microsoft Store: `"%USERPROFILE%\.hyperseven\hyperseven.cmd"`. The app writes this file the first time it is opened.
 
-We ran the commands below as written with version 3.5.22: on macOS with the app, and on Windows (PowerShell) and Linux (Ubuntu) without it. The output is in Korean when `LANG` is Korean and in English otherwise. Commands and addresses are the same in every language.
+Versions: PDF and page pictures need the app in version 3.5.20 or later, and Connect AI needs 3.5.21 or later. The npm package is always the newest version. If the person has an app older than 3.5.21, use the npm command or ask them to update. With the older command line, page counts can be wrong, and a long table made with `insert_table` can run off the bottom of the page in HWP and HWPX files.
+
+We ran the commands in sections 2 and 3 as written with version 3.5.22: on macOS with the app, and on Windows (PowerShell) and Linux (Ubuntu) without it. The output is in Korean when `LANG` is Korean and in English otherwise. Commands and addresses are the same in every language.
 
 ## 2. Edit part of a document
 
@@ -122,7 +124,7 @@ npx -y hyperseven-office new deck.pptx --title "Weekly report"
 npx -y hyperseven-office outline deck.pptx
 ```
 
-`guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job. `pdf a.pdf b.pdf:1-3 -o joined.pdf` joins and splits PDF files, and works without the app.
+`guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job. `pdf a.pdf b.pdf:1-3 -o joined.pdf` joins PDF files or takes pages out of them, and works without the app.
 
 ## 4. Connect it as a tool (MCP)
 
@@ -139,7 +141,7 @@ Keep the quotes around `--`. PowerShell can drop it otherwise. For other clients
 { "mcpServers": { "hyperseven": { "command": "npx", "args": ["-y", "hyperseven-office", "mcp"] } } }
 ```
 
-A person who has the app can use Tools › Connect AI… in the app instead. It finds Claude Code, Claude Desktop and Codex on this computer, adds the MCP server, and gives Claude Code and Codex a short skill. Disconnect removes both. If the app came from the Microsoft Store, Claude Desktop is the exception: copy the settings shown in that window.
+A person who has the app (3.5.21 or later) can use Tools › Connect AI… in the app instead. It finds Claude Code, Claude Desktop and Codex on this computer, adds the MCP server, and gives Claude Code and Codex a short skill. Disconnect removes both. If the app came from the Microsoft Store, Claude Desktop is the exception: copy the settings shown in that window.
 
 Most clients load a new MCP server only in the next session, so use the command line to finish the current request. When you have the `office_*` tools, prefer them: they run outside your command sandbox, so page pictures and PDF work even where the command line cannot start the app. Without the app the page picture tool is not in the list.
 

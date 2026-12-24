@@ -12,11 +12,13 @@ There are two ways to work. Both use the same edit commands.
 
 If you have the `office_*` tools, use them for the whole job, including `office_page_image` to look at the pages when it is in the list. They run outside your command sandbox, so page pictures and PDF work even where the command line cannot start the app. Use the command line when the tools are missing.
 
-Saving as PDF, reading a PDF and page pictures need the HyperSeven Office app on macOS or Windows. Everything else works without it. Without Node.js, the app's own command line does the same job. Use its path in place of `npx -y hyperseven-office`:
+Saving as PDF, reading a PDF and page pictures need the HyperSeven Office app on macOS or Windows. Everything else works without it. The npm command finds the app by itself, except when it came from the Microsoft Store. Without Node.js, the app's own command line does the same job. Use its path in place of `npx -y hyperseven-office`:
 
 - macOS: `"/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"`
 - Windows: `"%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd"`
 - Windows, installed from the Microsoft Store: `"%USERPROFILE%\.hyperseven\hyperseven.cmd"`. The app writes this file the first time it is opened.
+
+PDF and page pictures need the app in version 3.5.20 or later. If the app is older than 3.5.21, use the npm command or ask the person to update: with the older command line, page counts can be wrong, and a long table made with `insert_table` can run off the bottom of the page in HWP and HWPX files.
 
 If there is neither Node.js nor the app, tell the person where to get them: https://nodejs.org or https://hypersevenlabs.com/en/office
 
@@ -96,7 +98,7 @@ npx -y hyperseven-office new deck.pptx --title "Weekly report"
 npx -y hyperseven-office outline deck.pptx
 ```
 
-`guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job. `pdf a.pdf b.pdf:1-3 -o joined.pdf` joins and splits PDF files, and works without the app.
+`guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job. `pdf a.pdf b.pdf:1-3 -o joined.pdf` joins PDF files or takes pages out of them, and works without the app.
 
 ## Limits to tell the person
 

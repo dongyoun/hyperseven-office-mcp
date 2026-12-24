@@ -42,6 +42,8 @@ const enough = Number(process.versions.node.split('.')[0]) >= 20
 
 if (app || (npx && enough)) {
   const env = { ...process.env, ...app?.env }
+  // npx is a script that looks for node on PATH, and some clients pass a very short PATH.
+  if (!app && !win) env.PATH = [dirname(npx), env.PATH].filter(Boolean).join(delimiter)
   const opt = { stdio: 'inherit', windowsHide: true, env }
   const child = app
     ? spawn(app.run ?? app.need, app.args, opt)
