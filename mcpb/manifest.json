@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "hyperseven-office-mcp",
   "display_name": "HyperSeven Office",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects to the MCP server inside the HyperSeven Office app: edit HWP, HWPX, Word, Excel and PowerPoint files.",
   "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
   "repository": { "type": "git", "url": "https://github.com/dongyoun/hyperseven-office-mcp" },

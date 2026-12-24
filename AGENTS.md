@@ -8,7 +8,7 @@ HyperSeven Office is a free office app for macOS and Windows, made by HyperSeven
 - change a few paragraphs, table cells or fields without rebuilding the document
 - handle HWP, HWPX, DOCX, XLSX, PPTX and PDF with one set of commands
 - convert HWP to HWPX, DOCX, PDF, text or Markdown, and PDF to an editable file
-- check an edited form against the original
+- check an edited form against the original (`office_diff` in the MCP server)
 
 It does not fit macros, documents locked for distribution (배포용 문서, which stay read-only), saving old `.doc`, `.xls` or `.ppt` files in their old format, or Linux (there is no Linux build).
 
@@ -110,7 +110,7 @@ claude mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resou
 codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven" mcp
 ```
 
-On Windows, open Tools › AI connection (MCP) in the app and copy the line it shows. Most clients load a new MCP server only in the next session, so use the command line to finish the current request.
+On Windows, open Tools › Connect AI (MCP)… in the app and copy the line it shows. Most clients load a new MCP server only in the next session, so use the command line to finish the current request.
 
 ## Limits to tell the person
 
