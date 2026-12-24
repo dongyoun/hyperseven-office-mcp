@@ -46,7 +46,7 @@ The npm command finds the app by itself, except when it came from the Microsoft 
 - Windows: `"%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd"`
 - Windows, installed from the Microsoft Store: `"%USERPROFILE%\.hyperseven\hyperseven.cmd"`. The app writes this file the first time it is opened.
 
-Versions: PDF and page pictures need the app in version 3.5.20 or later, and Connect AI needs 3.5.21 or later. The npm package is always the newest version. If the person has an app older than 3.5.21, use the npm command or ask them to update. With the older command line, page counts can be wrong, and a long table made with `insert_table` can run off the bottom of the page in HWP and HWPX files.
+Versions: PDF and page pictures need the app in version 3.5.20 or later, and Connect AI needs 3.5.21 or later. If the person has an app older than 3.5.21, use the npm command or ask them to update. With the older command line, page counts can be wrong, and a long table made with `insert_table` can run off the bottom of the page in HWP and HWPX files.
 
 We ran the commands in sections 2 and 3 as written with version 3.5.22: on macOS with the app, and on Windows (PowerShell) and Linux (Ubuntu) without it. The output is in Korean when `LANG` is Korean and in English otherwise. Commands and addresses are the same in every language.
 
