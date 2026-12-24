@@ -6,7 +6,7 @@
     {
       "name": "hyperseven-office",
       "source": "./plugins/hyperseven-office",
-      "description": "Edit part of a Korean HWP or HWPX form, or a Word, Excel or PowerPoint file, and keep the rest as it was."
+      "description": "Edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file and keep the rest as it was."
     }
   ]
 }

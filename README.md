@@ -1,8 +1,66 @@
-# HyperSeven Office MCP: AI 에이전트로 한글(HWP·HWPX) 양식을 서식 그대로 채우기
+# HyperSeven Office MCP: let an AI agent fill in Word and HWP forms and keep the formatting
 
-**[한국어](#한국어) | [English](#english)**
+**[English](#english) | [한국어](#한국어)**
 
-![출장 신청서 양식(왼쪽)과 AI 명령으로 빈칸을 채운 파일(오른쪽)](examples/trip-form/before-after.png)
+![A blank expense report on the left and the same Word file filled in by an AI agent on the right](examples/expense-report/before-after.png)
+
+## English
+
+An MCP server, a skill and a command line that let AI agents such as Claude Code and Codex read and edit **Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx)** files with one tool. It also reads, joins and converts PDF files.
+
+- It changes only the cells, paragraphs or fields you name. The other formatting stays, and each file is saved in the format it came in.
+- It compares the edited file with the original and reports what changed.
+- It prints the page count before and after an edit, so the agent notices text that overflows.
+- You need no Microsoft Office or Hancom Office, no sign-in and no API key. It runs on macOS and Windows. There is no Linux build.
+
+The server is inside [HyperSeven Office](https://hypersevenlabs.com/en/office?s=gh), a desktop app. This repository holds the plugin that finds the app, a [guide for agents](AGENTS.md) and examples.
+
+### Give it to your agent
+
+Paste this into an agent that can run commands on your Mac or Windows computer:
+
+```text
+Read https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md
+and fill in the blanks in form.docx. Keep the original and save a new file.
+Ask me before you install anything.
+```
+
+### Connect it
+
+Install the app first: https://hypersevenlabs.com/en/office?s=gh
+
+**In the app** (version 3.5.21 or later): open **Tools › Connect AI…** and press **Connect**. It finds Claude Code, Claude Desktop and Codex on your computer. If the app came from the Microsoft Store, copy the settings shown there into Claude Desktop instead.
+
+**Claude Code** plugin (Node.js 18 or later):
+
+```bash
+claude plugin marketplace add dongyoun/hyperseven-office-mcp
+claude plugin install hyperseven-office@hyperseven-office
+```
+
+**Codex** on macOS:
+
+```bash
+codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven" mcp
+```
+
+**Skill only**: `npx skills add dongyoun/hyperseven-office-mcp`
+
+### Example: an expense report in Word
+
+On 24 December 2026 we connected version 3.5.21 to a new Codex session and gave it [a blank form](examples/expense-report/expense-report.docx) and [this request](examples/expense-report/request.txt):
+
+> Fill in expense-report.docx for Jane Miller in the Design department. She went to Chicago, IL. Airfare was $412.60 and the hotel was $538.00. Work out the total.
+
+It took 26 seconds. The agent filled six cells, added up $950.60, compared the result with the original and looked at a picture of the page ([result](examples/expense-report/expense-report-filled.docx)). We made the form, and the person is fictional.
+
+### What it does not do
+
+- It does not run macros. Old `.doc`, `.xls` and `.ppt` files can be read but are saved in the new formats.
+- Hangul documents locked for distribution do not open.
+- PDF export and page pictures start the app for a moment without a window. An agent's sandbox can block that on the command line. The MCP tools are not affected.
+- If a font is missing, another one is used and lines can break differently. The output names the missing font.
+- The tools run on your computer, but what the agent reads goes to the AI service you use. Take care with personal data.
 
 ## 한국어
 
@@ -28,6 +86,10 @@ https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md 
 ### 연결하기
 
 앱을 먼저 설치하세요: https://hypersevenlabs.com/office?s=gh
+
+3.5.21부터는 앱의 **도구 › AI 연결…** 에서 **연결**을 누르면 됩니다. 이 컴퓨터의 Claude Code, Claude Desktop, Codex를 찾아서 이어 줍니다. 마이크로소프트 스토어에서 받은 앱은 Claude Desktop만 창에 나오는 설정을 복사해 넣습니다.
+
+직접 하려면 아래에서 하나를 고르세요.
 
 **Claude Code** 플러그인 (Node.js 18 이상)
 
@@ -57,7 +119,7 @@ codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resour
 
 스킬만 넣으려면 `npx skills add dongyoun/hyperseven-office-mcp` 를 쓰세요.
 
-윈도우는 앱의 **도구 › AI 연결 (MCP)** 에 나오는 줄을 복사하세요.
+윈도우는 앱의 **도구 › AI 연결…** 창에서 '직접 연결하기'에 나오는 줄을 복사하세요.
 
 ### 예제: 출장 신청서
 
@@ -75,38 +137,21 @@ OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
 
 **처음 보는 AI도 되는지** 시험했습니다. 2026년 12월 24일, 새로 연 Codex에 [안내문](AGENTS.md)과 빈 양식만 주고 다른 내용으로 채워 달라고 했습니다. 29초 만에 빈칸을 모두 채우고 합계도 맞게 넣었습니다([결과](examples/trip-form/codex)). 쪽 그림은 Codex의 격리 환경이 앱을 막아서 만들지 못했습니다.
 
+3.5.21을 연결한 Codex에는 목적 칸이 넘치도록 긴 글을 줬습니다. 고친 뒤 쪽수가 1쪽에서 3쪽으로 늘어난 것을 AI가 보고, 여백을 줄여 2쪽으로 맞춘 다음 그렇게 했다고 알려 줬습니다. 52초 걸렸습니다.
+
 ### 안 되는 것
 
 - 배포용 문서는 명령줄과 MCP로 열지 않습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
 - 매크로는 다루지 않습니다. 옛 형식(.doc, .xls, .ppt)은 읽어서 새 형식으로 저장합니다.
 - PDF 저장, 쪽 그림, PDF 읽기는 앱을 창 없이 잠깐 켭니다. AI의 격리 환경이 이것을 막을 수 있습니다.
+- 3.5.20까지는 AI가 `insert_table`로 넣은 긴 표가 한글 파일에서 종이 밖으로 잘릴 수 있습니다. 3.5.21에서 고쳤습니다.
 - 글꼴이 없으면 다른 글꼴로 그려서 줄이 바뀔 수 있습니다. 그때는 어떤 글꼴이 없는지 알려 줍니다.
 - 명령줄은 이 컴퓨터에서 돌지만, AI가 읽은 내용은 쓰시는 AI 서비스로 갑니다. 개인정보가 든 문서는 주의하세요.
 
-## English
-
-An MCP server and command line that let AI agents such as Claude Code and Codex read and edit Korean Hangul (`.hwp`, `.hwpx`), Word, Excel and PowerPoint files with one tool. It also reads, joins and converts PDF files.
-
-It changes only the cells, paragraphs or fields you name and leaves the other formatting alone. It saves `.hwp` as `.hwp`. You need no Hancom Office or Microsoft Office, no sign-in and no API key. It runs on macOS and Windows. There is no Linux build.
-
-The server is inside [HyperSeven Office](https://hypersevenlabs.com/en/office?s=gh), a desktop app. This repository holds the plugin that finds the app, a [guide for agents](AGENTS.md) and an example.
-
-Paste this into your agent:
-
-```text
-Read https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md
-and fill in the blanks in form.hwp. Keep the original and save a new file.
-Ask me before you install anything.
-```
-
-On 24 December 2026 we gave a new Codex session only the guide, a blank form and the values. It filled the form in 29 seconds, including the total ([result](examples/trip-form/codex)). It could not make the page picture, because its sandbox blocked the app.
-
-The connection lines are in the Korean section above and are the same in English.
-
 ## Who makes this
 
-HyperSeven Labs makes the app and this repository. An AI wrote the guide and the example here, and we ran its macOS editing commands with version 3.5.20. We have not yet run the plugin on Windows.
+HyperSeven Labs makes the app and this repository. An AI wrote the guide and the examples here, and we ran its macOS commands with version 3.5.21. We have not yet run the plugin on Windows.
 
-The files in this repository are under the MIT licence. The app is a separate, closed-source product with its own terms. 한글, HWP and other product names belong to their owners. We are not affiliated with them.
+The files in this repository are under the MIT licence. The app is a separate, closed-source product with its own terms. Microsoft, Word, Excel, PowerPoint, 한글, HWP and other product names belong to their owners. We are not affiliated with them.
 
 Contact: hypersevenlabs@gmail.com · [Issues](https://github.com/dongyoun/hyperseven-office-mcp/issues)

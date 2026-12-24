@@ -1,0 +1,1 @@
+Fill in expense-report.docx for Jane Miller in the Design department. She went to Chicago, IL. Airfare was $412.60 and the hotel was $538.00. Work out the total. Keep the original and save the result as expense-report-filled.docx. Tell me the page count and anything I should check.
