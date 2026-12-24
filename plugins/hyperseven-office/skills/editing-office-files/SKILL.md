@@ -1,0 +1,88 @@
+---
+name: editing-office-files
+description: Edits Korean Hangul files (.hwp, .hwpx) and Word, Excel and PowerPoint files with HyperSeven Office on macOS or Windows, keeping the formatting that is already there. Covers filling in forms (한글 양식 빈칸 채우기, 누름틀), changing table cells and paragraphs, comparing with the original, and converting between HWP, HWPX, DOCX and PDF. Useful when a request names an .hwp or .hwpx file or asks to change part of an office file.
+---
+
+# Editing office files with HyperSeven Office
+
+There are two ways to work. Both use the same edit commands.
+
+- **MCP tools**: `office_outline` for the structure, `office_read` for the part you need, `office_preview` to see a change, `office_apply` to make it, `office_save` to write a new file, `office_diff` to compare it with the original.
+- **Command line**: the same steps without the MCP server.
+
+The command line is at `/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven` on macOS and `%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd` on Windows. If neither exists, tell the person the app is not installed and where to get it: https://hypersevenlabs.com/en/office
+
+Keep the original file. Save to a new name unless the person asks otherwise. Do not guess personal details such as names, dates or amounts: ask for them.
+
+## Edit part of a document (command line)
+
+The order is always the same: look at the structure, read only what you need, try the change, save a copy, compare.
+
+To try it without a file of your own, save this as `content.json`:
+
+```json
+[
+ {"op":"insert_markdown","markdown":"# Request form\n\n| Item | Entry |\n|---|---|\n| Name |  |\n| Department |  |\n| Date |  |\n\nPlease submit this form by Friday."}
+]
+```
+
+and make a form out of it:
+
+```bash
+OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
+"$OFFICE" new blank.hwpx
+"$OFFICE" apply blank.hwpx content.json -o form.hwp
+"$OFFICE" outline form.hwp
+"$OFFICE" read form.hwp
+```
+
+`outline` prints the address of every table and field. `read` prints paragraphs with theirs. A paragraph is `p<section>.<number>`, a table is `t<section>.<paragraph>.<number>`, and a field is `f<number>` or its name. Table rows and columns count from 0.
+
+Save the edits as `edits.json`. Use the table address that `outline` printed:
+
+```json
+[
+ {"op":"set_cell","table":"TABLE","row":1,"col":1,"text":"Jane Doe"},
+ {"op":"set_cell","table":"TABLE","row":2,"col":1,"text":"Planning"},
+ {"op":"replace_text","find":"Friday","replace":"Monday"}
+]
+```
+
+```bash
+OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
+"$OFFICE" apply form.hwp edits.json -o filled.hwp --dry
+"$OFFICE" apply form.hwp edits.json -o filled.hwp
+"$OFFICE" convert filled.hwp filled.docx
+"$OFFICE" convert filled.hwp filled.pdf
+"$OFFICE" image filled.hwp -o pages
+```
+
+Do not send formatting. New text takes the look that is already in that spot. If the person's file has a field (누름틀), use `{"op":"fill_field","field":"성명","text":"홍길동"}`.
+
+Look at the page pictures before you say the work is done. Text that is too long for its cell pushes the table down and can add a page.
+
+`convert` to PDF, `image` and reading a PDF start the installed app for a moment without a window. A sandbox that blocks apps stops them with `The app ended without an answer`. Ask for permission to run that one command outside the sandbox, or check the result with `read` and `outline` instead.
+
+## Excel, PowerPoint and PDF
+
+```bash
+OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
+"$OFFICE" new book.xlsx
+echo '[{"op":"set_cells","sheet":"Sheet1","cells":{"A1":"Rent","B1":1200,"A2":"Power","B2":90,"A3":"Total","B3":"=SUM(B1:B2)"}}]' > cells.json
+"$OFFICE" apply book.xlsx cells.json -o budget.xlsx
+"$OFFICE" read budget.xlsx --sheet Sheet1 --range A1:B3
+"$OFFICE" new deck.pptx --title "Weekly report"
+"$OFFICE" outline deck.pptx
+"$OFFICE" read filled.pdf
+"$OFFICE" pdf filled.pdf:1 filled.pdf:1 -o joined.pdf
+```
+
+`"$OFFICE" guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job.
+
+## Limits to tell the person
+
+- `apply` writes to the file you name with `-o`. Keep the original.
+- Page breaks can differ from Hancom Office or Microsoft Office when a font is missing on this computer.
+- Documents may hold personal data. The command line works on this computer, but what `read` prints goes to the AI service you run on.
+
+Contact: hypersevenlabs@gmail.com · https://hypersevenlabs.com/en/office

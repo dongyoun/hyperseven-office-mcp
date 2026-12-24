@@ -1,0 +1,12 @@
+{
+  "name": "hyperseven-office",
+  "displayName": "HyperSeven Office",
+  "version": "0.1.0",
+  "description": "Edit part of a Korean HWP or HWPX form, or a Word, Excel or PowerPoint file, with HyperSeven Office, a free office app for macOS and Windows. The rest of the file stays as it was.",
+  "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
+  "homepage": "https://hypersevenlabs.com/en/office",
+  "repository": "https://github.com/dongyoun/hyperseven-office-mcp",
+  "license": "MIT",
+  "keywords": ["hwp", "hwpx", "hangul", "docx", "xlsx", "pptx", "pdf", "office", "korean"],
+  "privacyPolicyUrl": "https://hypersevenlabs.com/en/privacy"
+}

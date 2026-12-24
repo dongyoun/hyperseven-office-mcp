@@ -1,0 +1,12 @@
+{
+  "name": "hyperseven-office",
+  "description": "Plugin for HyperSeven Office",
+  "owner": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com" },
+  "plugins": [
+    {
+      "name": "hyperseven-office",
+      "source": "./plugins/hyperseven-office",
+      "description": "Edit part of a Korean HWP or HWPX form, or a Word, Excel or PowerPoint file, and keep the rest as it was."
+    }
+  ]
+}
