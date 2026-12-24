@@ -25,7 +25,7 @@ Check for Node.js with `node --version`. With version 20 or later there is nothi
 npx -y hyperseven-office help
 ```
 
-Every command below starts with `npx -y hyperseven-office`. The lines are the same in bash, zsh, PowerShell and the Windows command prompt.
+Every command below starts with `npx -y hyperseven-office`. The lines are the same in bash, zsh, PowerShell and the Windows command prompt. If PowerShell answers `running scripts is disabled on this system`, write `npx.cmd` in place of `npx`.
 
 Without Node.js, or when the person needs a PDF or page pictures, use the app. Ask before you install it, and skip this if it is already there. Windows: get the installer from https://hypersevenlabs.com/en/office. macOS: this reads the current version, checks the SHA-256 and unpacks the app.
 

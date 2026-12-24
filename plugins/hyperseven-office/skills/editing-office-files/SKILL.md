@@ -8,7 +8,7 @@ description: Edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Ha
 There are two ways to work. Both use the same edit commands.
 
 - **MCP tools**: `office_outline` for the structure, `office_read` for the part you need, `office_preview` to see a change, `office_apply` to make it, `office_save` to write a new file, `office_diff` to compare it with the original.
-- **Command line**: `npx -y hyperseven-office`, the same steps without the MCP server. It needs Node.js 20 or later. `npx` downloads the package from npm (1.2 MB) the first time, so ask the person before the first run.
+- **Command line**: `npx -y hyperseven-office`, the same steps without the MCP server. It needs Node.js 20 or later. `npx` downloads the package from npm (1.2 MB) the first time, so ask the person before the first run. If PowerShell answers `running scripts is disabled on this system`, write `npx.cmd` in place of `npx`.
 
 If you have the `office_*` tools, use them for the whole job, including `office_page_image` to look at the pages when it is in the list. They run outside your command sandbox, so page pictures and PDF work even where the command line cannot start the app. Use the command line when the tools are missing.
 

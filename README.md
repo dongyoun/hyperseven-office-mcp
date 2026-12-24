@@ -34,7 +34,7 @@ claude mcp add --scope user hyperseven "--" npx -y hyperseven-office mcp
 codex mcp add hyperseven "--" npx -y hyperseven-office mcp
 ```
 
-Keep the quotes around `--`. PowerShell can drop it otherwise.
+Keep the quotes around `--`. PowerShell can drop it otherwise. When you run `npx` yourself and PowerShell answers `running scripts is disabled on this system`, write `npx.cmd` instead.
 
 **Other MCP clients**:
 
@@ -99,7 +99,7 @@ claude mcp add --scope user hyperseven "--" npx -y hyperseven-office mcp
 codex mcp add hyperseven "--" npx -y hyperseven-office mcp
 ```
 
-`--`의 따옴표를 빼면 윈도우 PowerShell에서 오류가 날 수 있습니다.
+`--`의 따옴표를 빼면 윈도우 PowerShell에서 오류가 날 수 있습니다. PowerShell에서 `npx`를 직접 쳤을 때 스크립트를 실행할 수 없다고 나오면 `npx.cmd`로 쓰세요.
 
 **앱에서** 연결할 수도 있습니다. 3.5.21부터 **도구 › AI 연결…** 에서 **연결**을 누르면 이 컴퓨터의 Claude Code, Claude Desktop, Codex를 찾아서 이어 줍니다. 마이크로소프트 스토어에서 받은 앱은 Claude Desktop만 창에 나오는 설정을 복사해 넣습니다.
 
