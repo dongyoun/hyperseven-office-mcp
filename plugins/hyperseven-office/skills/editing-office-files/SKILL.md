@@ -10,7 +10,7 @@ There are two ways to work. Both use the same edit commands.
 - **MCP tools**: `office_outline` for the structure, `office_read` for the part you need, `office_preview` to see a change, `office_apply` to make it, `office_save` to write a new file, `office_diff` to compare it with the original.
 - **Command line**: the same steps without the MCP server.
 
-The command line is at `/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven` on macOS and `%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd` on Windows. If neither exists, tell the person the app is not installed and where to get it: https://hypersevenlabs.com/en/office
+The command line is at `/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven` on macOS and `%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd` on Windows. If the app came from the Microsoft Store, it is at `%USERPROFILE%\.hyperseven\hyperseven.cmd`, which the app writes the first time it is opened. If none of these exists, the app is not installed, or it is the Store version and has not been opened yet. Tell the person, and say where to get it: https://hypersevenlabs.com/en/office
 
 Keep the original file. Save to a new name unless the person asks otherwise. Do not guess personal details such as names, dates or amounts: ask for them.
 
@@ -61,7 +61,7 @@ Do not send formatting. New text takes the look that is already in that spot. If
 
 Look at the page pictures before you say the work is done. Text that is too long for its cell pushes the table down and can add a page.
 
-`convert` to PDF, `image` and reading a PDF start the installed app for a moment without a window. A sandbox that blocks apps stops them with `The app ended without an answer`. Ask for permission to run that one command outside the sandbox, or check the result with `read` and `outline` instead.
+`convert` to PDF, `image` and reading a PDF start the installed app for a moment without a window. A sandbox that blocks apps stops them with `The app ended without an answer`. Ask for permission to run that one command outside the sandbox, or check the result with `read` and `outline` instead. The MCP tools `office_preview` and `office_apply` also print the page count before and after, such as `Pages: 1 → 3`, without starting the app. A page more than before usually means that some text is too long for its place.
 
 ## Excel, PowerPoint and PDF
 

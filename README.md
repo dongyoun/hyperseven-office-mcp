@@ -39,7 +39,7 @@ claude plugin install hyperseven-office@hyperseven-office
 **Codex** (맥)
 
 ```bash
-codex mcp add hyperseven-office -- "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven" mcp
+codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven" mcp
 ```
 
 **다른 MCP 클라이언트** (맥)
@@ -47,7 +47,7 @@ codex mcp add hyperseven-office -- "/Applications/HyperSeven Office.app/Contents
 ```json
 {
   "mcpServers": {
-    "hyperseven-office": {
+    "hyperseven": {
       "command": "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven",
       "args": ["mcp"]
     }
@@ -77,7 +77,7 @@ OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
 
 ### 안 되는 것
 
-- 배포용 문서는 고칠 수 없습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
+- 배포용 문서는 명령줄과 MCP로 열지 않습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
 - 매크로는 다루지 않습니다. 옛 형식(.doc, .xls, .ppt)은 읽어서 새 형식으로 저장합니다.
 - PDF 저장, 쪽 그림, PDF 읽기는 앱을 창 없이 잠깐 켭니다. AI의 격리 환경이 이것을 막을 수 있습니다.
 - 글꼴이 없으면 다른 글꼴로 그려서 줄이 바뀔 수 있습니다. 그때는 어떤 글꼴이 없는지 알려 줍니다.

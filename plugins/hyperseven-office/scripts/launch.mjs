@@ -13,16 +13,25 @@ const places =
         args: ['mcp'],
       }))
     : process.platform === 'win32'
-      ? [join(process.env.LOCALAPPDATA ?? '', 'Programs', 'hyperseven-office')].map((d) => ({
-          need: join(d, 'HyperSeven Office.exe'),
-          args: [join(d, 'resources', 'cli', 'hyperseven.cjs'), 'mcp'],
-          env: { ELECTRON_RUN_AS_NODE: '1' },
-        }))
+      ? [
+          ...[join(process.env.LOCALAPPDATA ?? '', 'Programs', 'hyperseven-office')].map((d) => ({
+            need: join(d, 'HyperSeven Office.exe'),
+            args: [join(d, 'resources', 'cli', 'hyperseven.cjs'), 'mcp'],
+            env: { ELECTRON_RUN_AS_NODE: '1' },
+          })),
+          // Microsoft Store version: the app writes cli.cjs into this folder the first time it is opened.
+          ...[join(homedir(), '.hyperseven', 'cli.cjs')].map((f) => ({
+            need: f,
+            run: join(process.env.LOCALAPPDATA ?? '', 'Microsoft', 'WindowsApps', 'hyperseven.exe'),
+            args: [f, 'mcp'],
+            env: { ELECTRON_RUN_AS_NODE: '1' },
+          })),
+        ]
       : []
 const app = places.find((p) => existsSync(p.need))
 
 if (app) {
-  const child = spawn(app.need, app.args, { stdio: 'inherit', windowsHide: true, env: { ...process.env, ...app.env } })
+  const child = spawn(app.run ?? app.need, app.args, { stdio: 'inherit', windowsHide: true, env: { ...process.env, ...app.env } })
   child.on('error', (e) => { console.error(`HyperSeven Office did not start: ${e.message}`); process.exit(1) })
   child.on('exit', (code) => process.exit(code ?? 1))
   for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => child.kill(s))
@@ -30,14 +39,14 @@ if (app) {
   const text =
     process.platform === 'linux'
       ? 'HyperSeven Office runs on macOS and Windows. There is no Linux version.'
-      : 'HyperSeven Office was not found in its usual install folder. Get it here: https://hypersevenlabs.com/en/office . Install it, then restart this session. If it came from the Microsoft Store, open Tools > Connect AI (MCP) in the app and use the line it shows.'
+      : 'HyperSeven Office was not found in its usual install folder. Get it here: https://hypersevenlabs.com/en/office . Install it, then restart this session. If it came from the Microsoft Store, open the app once first.'
   const reply = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n')
   createInterface({ input: process.stdin }).on('line', (line) => {
     let m
     try { m = JSON.parse(line) } catch { return }
     if (m.id === undefined) return
     if (m.method === 'initialize')
-      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-office', version: '0.1.2' } })
+      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-office', version: '0.1.3' } })
     else if (m.method === 'tools/list')
       reply(m.id, { tools: [{ name: 'installation_status', title: 'Installation status', description: 'Reports whether HyperSeven Office is installed on this computer and where to get it.', inputSchema: { type: 'object', properties: {} }, annotations: { title: 'Installation status', readOnlyHint: true } }] })
     else if (m.method === 'tools/call') reply(m.id, { content: [{ type: 'text', text }] })
