@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "hyperseven-office-mcp",
   "display_name": "HyperSeven Office",
-  "version": "0.1.6",
-  "description": "Connects to the MCP server inside the HyperSeven Office app: edit Word, Excel, PowerPoint, HWP and HWPX files.",
+  "version": "0.1.7",
+  "description": "Edit Word, Excel, PowerPoint, HWP and HWPX files. Uses the HyperSeven Office app if it is installed, or the npm package hyperseven-office.",
   "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
   "repository": { "type": "git", "url": "https://github.com/dongyoun/hyperseven-office-mcp" },
   "homepage": "https://hypersevenlabs.com/en/office",
@@ -17,5 +17,5 @@
     "mcp_config": { "command": "node", "args": ["${__dirname}/server/launch.mjs"], "env": {} }
   },
   "tools_generated": true,
-  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "node": ">=18.0.0" } }
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=18.0.0" } }
 }

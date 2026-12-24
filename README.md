@@ -6,18 +6,18 @@
 
 ## English
 
-An MCP server, a skill and a command line that let AI agents such as Claude Code and Codex read and edit **Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx)** files with one tool. It also reads, joins and converts PDF files.
+An MCP server, a skill and a command line that let AI agents such as Claude Code and Codex read and edit **Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx)** files with one tool. It also joins and splits PDF files, and with the desktop app it reads and saves them.
 
 - It changes only the cells, paragraphs or fields you name. The other formatting stays, and each file is saved in the format it came in.
 - It compares the edited file with the original and reports what changed.
 - It prints the page count before and after an edit, so the agent notices text that overflows.
-- You need no Microsoft Office or Hancom Office, no sign-in and no API key. It runs on macOS and Windows. There is no Linux build.
+- You need no Microsoft Office or Hancom Office, no sign-in and no API key. It runs on macOS, Windows and Linux with Node.js 20 or later.
 
-The server is inside [HyperSeven Office](https://hypersevenlabs.com/en/office?s=gh), a desktop app. This repository holds the plugin that finds the app, a [guide for agents](AGENTS.md) and examples.
+The server is the npm package [hyperseven-office](https://www.npmjs.com/package/hyperseven-office). It is also inside [HyperSeven Office](https://hypersevenlabs.com/en/office?s=gh), our desktop app for macOS and Windows. Saving as PDF, reading a PDF and page pictures need the app. This repository holds a plugin, a [guide for agents](AGENTS.md) and examples.
 
 ### Give it to your agent
 
-Paste this into an agent that can run commands on your Mac or Windows computer:
+Paste this into an agent that can run commands on your computer:
 
 ```text
 Read https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md
@@ -27,21 +27,28 @@ Ask me before you install anything.
 
 ### Connect it
 
-Install the app first: https://hypersevenlabs.com/en/office?s=gh
+**Claude Code and Codex**, on macOS, Windows and Linux with Node.js 20 or later:
+
+```bash
+claude mcp add --scope user hyperseven "--" npx -y hyperseven-office mcp
+codex mcp add hyperseven "--" npx -y hyperseven-office mcp
+```
+
+Keep the quotes around `--`. PowerShell can drop it otherwise.
+
+**Other MCP clients**:
+
+```json
+{ "mcpServers": { "hyperseven": { "command": "npx", "args": ["-y", "hyperseven-office", "mcp"] } } }
+```
 
 **In the app** (version 3.5.21 or later): open **Tools › Connect AI…** and press **Connect**. It finds Claude Code, Claude Desktop and Codex on your computer. If the app came from the Microsoft Store, copy the settings shown there into Claude Desktop instead.
 
-**Claude Code** plugin (Node.js 18 or later):
+**Claude Code plugin**, with the skill. It uses the app if you have it and the npm package if you do not:
 
 ```bash
 claude plugin marketplace add dongyoun/hyperseven-office-mcp
 claude plugin install hyperseven-office@hyperseven-office
-```
-
-**Codex** on macOS:
-
-```bash
-codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven" mcp
 ```
 
 **Skill only**: `npx skills add dongyoun/hyperseven-office-mcp`
@@ -58,24 +65,24 @@ It took 26 seconds. The agent filled six cells, added up $950.60, compared the r
 
 - It does not run macros. Old `.doc`, `.xls` and `.ppt` files can be read but are saved in the new formats.
 - Hangul documents locked for distribution do not open.
-- PDF export and page pictures start the app for a moment without a window. An agent's sandbox can block that on the command line. The MCP tools are not affected.
+- Saving as PDF, reading a PDF and page pictures need the app, so they do not work on Linux. They start the app for a moment without a window. An agent's sandbox can block that on the command line. The MCP tools are not affected.
 - If a font is missing, another one is used and lines can break differently. The output names the missing font.
 - The tools run on your computer, but what the agent reads goes to the AI service you use. Take care with personal data.
 
 ## 한국어
 
-Claude Code, Codex 같은 AI 에이전트가 **한글(.hwp, .hwpx), 워드(.docx), 엑셀(.xlsx), 파워포인트(.pptx)** 파일을 한 도구로 읽고 고치게 하는 MCP 서버와 명령줄입니다. PDF는 읽고, 합치고, 한글이나 워드 파일로 바꿉니다.
+Claude Code, Codex 같은 AI 에이전트가 **한글(.hwp, .hwpx), 워드(.docx), 엑셀(.xlsx), 파워포인트(.pptx)** 파일을 한 도구로 읽고 고치게 하는 MCP 서버와 명령줄입니다. PDF는 합치고 나눌 수 있고, 앱이 있으면 읽고 저장하는 것도 됩니다.
 
 - `.hwp` 파일의 표 칸 하나, 문단 하나만 고치고 다시 `.hwp`로 저장합니다. 나머지 서식은 건드리지 않습니다.
 - 누름틀과 표 빈칸을 채웁니다. 원본과 고친 파일을 견줘 표 구조와 스타일이 그대로인지 확인합니다.
 - 한컴오피스나 MS 오피스가 없어도 됩니다. 로그인과 API 키도 필요 없습니다.
-- 맥과 윈도우에서 돕니다. 리눅스판은 없습니다.
+- Node.js 20 이상이 있으면 맥, 윈도우, 리눅스에서 됩니다.
 
-MCP 서버와 명령줄은 [하이퍼세븐 오피스](https://hypersevenlabs.com/office?s=gh)에 들어 있습니다. 이 저장소에는 앱을 찾아 연결하는 플러그인, AI가 읽는 안내문, 예제가 있습니다.
+npm 패키지 [hyperseven-office](https://www.npmjs.com/package/hyperseven-office)로 받아 쓰고, 맥과 윈도우용 앱인 [하이퍼세븐 오피스](https://hypersevenlabs.com/office?s=gh)에도 들어 있습니다. PDF로 저장하기, PDF 읽기, 쪽을 그림으로 보기는 앱이 있어야 합니다. 이 저장소에는 플러그인, AI가 읽는 안내문, 예제가 있습니다.
 
 ### AI에게 맡기기
 
-맥이나 윈도우에서 명령을 실행할 수 있는 AI에게 이 글을 붙여 넣으세요.
+명령을 실행할 수 있는 AI에게 이 글을 붙여 넣으세요.
 
 ```text
 https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md 를 읽고
@@ -85,33 +92,32 @@ https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md 
 
 ### 연결하기
 
-앱을 먼저 설치하세요: https://hypersevenlabs.com/office?s=gh
+**Claude Code와 Codex** (맥, 윈도우, 리눅스. Node.js 20 이상)
 
-3.5.21부터는 앱의 **도구 › AI 연결…** 에서 **연결**을 누르면 됩니다. 이 컴퓨터의 Claude Code, Claude Desktop, Codex를 찾아서 이어 줍니다. 마이크로소프트 스토어에서 받은 앱은 Claude Desktop만 창에 나오는 설정을 복사해 넣습니다.
+```bash
+claude mcp add --scope user hyperseven "--" npx -y hyperseven-office mcp
+codex mcp add hyperseven "--" npx -y hyperseven-office mcp
+```
 
-직접 하려면 아래에서 하나를 고르세요.
+`--`의 따옴표를 빼면 윈도우 PowerShell에서 오류가 날 수 있습니다.
 
-**Claude Code** 플러그인 (Node.js 18 이상)
+**앱에서** 연결할 수도 있습니다. 3.5.21부터 **도구 › AI 연결…** 에서 **연결**을 누르면 이 컴퓨터의 Claude Code, Claude Desktop, Codex를 찾아서 이어 줍니다. 마이크로소프트 스토어에서 받은 앱은 Claude Desktop만 창에 나오는 설정을 복사해 넣습니다.
+
+**Claude Code 플러그인**에는 스킬도 들어 있습니다. 앱이 있으면 앱을, 없으면 npm 패키지를 씁니다.
 
 ```bash
 claude plugin marketplace add dongyoun/hyperseven-office-mcp
 claude plugin install hyperseven-office@hyperseven-office
 ```
 
-**Codex** (맥)
-
-```bash
-codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven" mcp
-```
-
-**다른 MCP 클라이언트** (맥)
+**다른 MCP 클라이언트**
 
 ```json
 {
   "mcpServers": {
     "hyperseven": {
-      "command": "/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven",
-      "args": ["mcp"]
+      "command": "npx",
+      "args": ["-y", "hyperseven-office", "mcp"]
     }
   }
 }
@@ -119,16 +125,13 @@ codex mcp add hyperseven -- "/Applications/HyperSeven Office.app/Contents/Resour
 
 스킬만 넣으려면 `npx skills add dongyoun/hyperseven-office-mcp` 를 쓰세요.
 
-윈도우는 앱의 **도구 › AI 연결…** 창에서 '직접 연결하기'에 나오는 줄을 복사하세요.
-
 ### 예제: 출장 신청서
 
 [examples/trip-form](examples/trip-form)의 양식은 저희가 만들었고 이름은 가상입니다. 명령 14개로 빈칸을 채웠습니다.
 
 ```bash
-OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
-"$OFFICE" outline trip-form.hwp                              # 표와 누름틀의 주소 보기
-"$OFFICE" apply trip-form.hwp edits.json -o trip-filled.hwp  # 빈칸 채우기
+npx -y hyperseven-office outline trip-form.hwp                              # 표와 누름틀의 주소 보기
+npx -y hyperseven-office apply trip-form.hwp edits.json -o trip-filled.hwp  # 빈칸 채우기
 ```
 
 [edits.json](examples/trip-form/edits.json) · [빈 양식](examples/trip-form/trip-form.hwp) · [채운 파일](examples/trip-form/trip-filled.hwp) · [PDF](examples/trip-form/trip-filled.pdf)
@@ -143,15 +146,15 @@ OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
 
 - 배포용 문서는 명령줄과 MCP로 열지 않습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
 - 매크로는 다루지 않습니다. 옛 형식(.doc, .xls, .ppt)은 읽어서 새 형식으로 저장합니다.
-- PDF 저장, 쪽 그림, PDF 읽기는 앱을 창 없이 잠깐 켭니다. AI의 격리 환경이 이것을 막을 수 있습니다.
+- PDF 저장, 쪽 그림, PDF 읽기는 앱이 있어야 해서 리눅스에서는 안 됩니다. 앱을 창 없이 잠깐 켜서 처리합니다. AI의 격리 환경이 이것을 막을 수 있습니다.
 - 3.5.20까지는 AI가 `insert_table`로 넣은 긴 표가 한글 파일에서 종이 밖으로 잘릴 수 있습니다. 3.5.21에서 고쳤습니다.
 - 글꼴이 없으면 다른 글꼴로 그려서 줄이 바뀔 수 있습니다. 그때는 어떤 글꼴이 없는지 알려 줍니다.
 - 명령줄은 이 컴퓨터에서 돌지만, AI가 읽은 내용은 쓰시는 AI 서비스로 갑니다. 개인정보가 든 문서는 주의하세요.
 
 ## Who makes this
 
-HyperSeven Labs makes the app and this repository. An AI wrote the guide and the examples here, and we ran its macOS commands with version 3.5.21. We have not yet run the plugin on Windows.
+HyperSeven Labs makes the app and this repository. An AI wrote the guide and the examples here, and we ran the guide's commands with version 3.5.22: on macOS with the app, and on Windows and Linux without it ([test](.github/workflows/guide.yml)). We have not yet run the plugin on Windows with the app installed.
 
-The files in this repository are under the MIT licence. The app is a separate, closed-source product with its own terms. Microsoft, Word, Excel, PowerPoint, 한글, HWP and other product names belong to their owners. We are not affiliated with them.
+The files in this repository are under the MIT licence. The app and the npm package are separate, closed-source products with their own terms. Microsoft, Word, Excel, PowerPoint, 한글, HWP and other product names belong to their owners. We are not affiliated with them.
 
 Contact: hypersevenlabs@gmail.com · [Issues](https://github.com/dongyoun/hyperseven-office-mcp/issues)

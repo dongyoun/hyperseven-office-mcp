@@ -1,8 +1,8 @@
 {
   "name": "hyperseven-office",
   "displayName": "HyperSeven Office",
-  "version": "0.1.6",
-  "description": "Edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file with HyperSeven Office, an office app for macOS and Windows. The rest of the file stays as it was.",
+  "version": "0.1.7",
+  "description": "Edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file and leave the rest as it was. Works on macOS, Windows and Linux.",
   "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
   "homepage": "https://hypersevenlabs.com/en/office",
   "repository": "https://github.com/dongyoun/hyperseven-office-mcp",

@@ -1,6 +1,6 @@
 ---
 name: editing-office-files
-description: Edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx) files with HyperSeven Office on macOS or Windows, keeping the formatting that is already there. Covers filling in forms (한글 양식 빈칸 채우기, 누름틀), changing table cells and paragraphs, comparing with the original, and converting between HWP, HWPX, DOCX and PDF. Useful when a request names an .hwp or .hwpx file or asks to fill in or change part of an existing office file.
+description: Edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx) files on macOS, Windows or Linux with HyperSeven Office, keeping the formatting that is already there. Covers filling in forms (한글 양식 빈칸 채우기, 누름틀), changing table cells and paragraphs, comparing with the original, and converting between HWP, HWPX, DOCX and PDF. Useful when a request names an .hwp or .hwpx file or asks to fill in or change part of an existing office file.
 ---
 
 # Editing office files with HyperSeven Office
@@ -8,11 +8,17 @@ description: Edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Ha
 There are two ways to work. Both use the same edit commands.
 
 - **MCP tools**: `office_outline` for the structure, `office_read` for the part you need, `office_preview` to see a change, `office_apply` to make it, `office_save` to write a new file, `office_diff` to compare it with the original.
-- **Command line**: the same steps without the MCP server.
+- **Command line**: `npx -y hyperseven-office`, the same steps without the MCP server. It needs Node.js 20 or later. `npx` downloads the package from npm (1.2 MB) the first time, so ask the person before the first run.
 
-If you have the `office_*` tools, use them for the whole job, including `office_page_image` to look at the pages. They run outside your command sandbox, so page pictures and PDF work even where the command line cannot start the app. Use the command line when the tools are missing.
+If you have the `office_*` tools, use them for the whole job, including `office_page_image` to look at the pages when it is in the list. They run outside your command sandbox, so page pictures and PDF work even where the command line cannot start the app. Use the command line when the tools are missing.
 
-The command line is at `/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven` on macOS and `%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd` on Windows. If the app came from the Microsoft Store, it is at `%USERPROFILE%\.hyperseven\hyperseven.cmd`, which the app writes the first time it is opened. If none of these exists, the app is not installed, or it is the Store version and has not been opened yet. Tell the person, and say where to get it: https://hypersevenlabs.com/en/office
+Saving as PDF, reading a PDF and page pictures need the HyperSeven Office app on macOS or Windows. Everything else works without it. Without Node.js, the app's own command line does the same job. Use its path in place of `npx -y hyperseven-office`:
+
+- macOS: `"/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"`
+- Windows: `"%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd"`
+- Windows, installed from the Microsoft Store: `"%USERPROFILE%\.hyperseven\hyperseven.cmd"`. The app writes this file the first time it is opened.
+
+If there is neither Node.js nor the app, tell the person where to get them: https://nodejs.org or https://hypersevenlabs.com/en/office
 
 Keep the original file. Save to a new name unless the person asks otherwise. Do not guess personal details such as names, dates or amounts: ask for them.
 
@@ -31,11 +37,10 @@ To try it without a file of your own, save this as `content.json`:
 and make a form out of it:
 
 ```bash
-OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
-"$OFFICE" new blank.hwpx
-"$OFFICE" apply blank.hwpx content.json -o form.hwp
-"$OFFICE" outline form.hwp
-"$OFFICE" read form.hwp
+npx -y hyperseven-office new blank.hwpx
+npx -y hyperseven-office apply blank.hwpx content.json -o form.hwp
+npx -y hyperseven-office outline form.hwp
+npx -y hyperseven-office read form.hwp
 ```
 
 `outline` prints the address of every table and field. `read` prints paragraphs with theirs. A paragraph is `p<section>.<number>`, a table is `t<section>.<paragraph>.<number>`, and a field is `f<number>` or its name. Table rows and columns count from 0.
@@ -51,35 +56,47 @@ Save the edits as `edits.json`. Use the table address that `outline` printed:
 ```
 
 ```bash
-OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
-"$OFFICE" apply form.hwp edits.json -o filled.hwp --dry
-"$OFFICE" apply form.hwp edits.json -o filled.hwp
-"$OFFICE" convert filled.hwp filled.docx
-"$OFFICE" convert filled.hwp filled.pdf
-"$OFFICE" image filled.hwp -o pages
+npx -y hyperseven-office apply form.hwp edits.json -o filled.hwp --dry
+npx -y hyperseven-office apply form.hwp edits.json -o filled.hwp
+npx -y hyperseven-office read filled.hwp
+npx -y hyperseven-office convert filled.hwp filled.docx
 ```
 
 Do not send formatting. New text takes the look that is already in that spot. If the person's file has a field (누름틀), use `{"op":"fill_field","field":"성명","text":"홍길동"}`.
 
-Look at the page pictures before you say the work is done. Text that is too long for its cell pushes the table down and can add a page. Up to version 3.5.20, a table made with `insert_table` whose rows wrap to several lines can run off the bottom of the page in HWP and HWPX files. The text stays in the file but the last rows are not drawn. If a page picture shows this, make two shorter tables instead of one.
+`apply` prints the page count, for example `Pages: 1 → 3`. Text that is too long for its cell pushes the table down and can add a page. The count also works without the app. If it grew and the person did not ask for that, tell the person.
 
-`convert` to PDF, `image` and reading a PDF start the installed app for a moment without a window. A sandbox that blocks apps stops them with `The app cannot start inside a sandbox` or, in version 3.5.20 and on Windows, `The app ended without an answer`. Ask for permission to run that one command outside the sandbox, or check the result with `read` and `outline` instead. If you could not make the page pictures, tell the person that the page layout was not checked. In version 3.5.20 the page count that the MCP tools print can differ from the real one, so do not rely on it.
+### See the page (needs the app)
 
-## Excel, PowerPoint and PDF
+With the app on this computer, save a PDF and look at the page pictures before you say the work is done:
 
 ```bash
-OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
-"$OFFICE" new book.xlsx
-echo '[{"op":"set_cells","sheet":"Sheet1","cells":{"A1":"Rent","B1":1200,"A2":"Power","B2":90,"A3":"Total","B3":"=SUM(B1:B2)"}}]' > cells.json
-"$OFFICE" apply book.xlsx cells.json -o budget.xlsx
-"$OFFICE" read budget.xlsx --sheet Sheet1 --range A1:B3
-"$OFFICE" new deck.pptx --title "Weekly report"
-"$OFFICE" outline deck.pptx
-"$OFFICE" read filled.pdf
-"$OFFICE" pdf filled.pdf:1 filled.pdf:1 -o joined.pdf
+npx -y hyperseven-office convert filled.hwp filled.pdf
+npx -y hyperseven-office image filled.hwp -o pages
+npx -y hyperseven-office read filled.pdf
 ```
 
-`"$OFFICE" guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job.
+These three start the app for a moment without a window. A sandbox that blocks apps stops them with `The app cannot start inside a sandbox` or `The app ended without an answer`. Ask for permission to run that one command outside the sandbox. If you could not make the page pictures, tell the person that the page layout was not checked.
+
+## Excel and PowerPoint
+
+Save this as `cells.json`:
+
+```json
+[
+ {"op":"set_cells","sheet":"Sheet1","cells":{"A1":"Rent","B1":1200,"A2":"Power","B2":90,"A3":"Total","B3":"=SUM(B1:B2)"}}
+]
+```
+
+```bash
+npx -y hyperseven-office new book.xlsx
+npx -y hyperseven-office apply book.xlsx cells.json -o budget.xlsx
+npx -y hyperseven-office read budget.xlsx --sheet Sheet1 --range A1:B3
+npx -y hyperseven-office new deck.pptx --title "Weekly report"
+npx -y hyperseven-office outline deck.pptx
+```
+
+`guide doc`, `guide sheet` and `guide slides` print every edit command with its fields. Read the one you need before a larger job. `pdf a.pdf b.pdf:1-3 -o joined.pdf` joins and splits PDF files, and works without the app.
 
 ## Limits to tell the person
 

@@ -1,0 +1,34 @@
+name: Guide
+
+# Runs the commands in AGENTS.md without the app, as an agent would, and starts the plugin's MCP server.
+on:
+  push:
+    paths: ['AGENTS.md', 'tests/**', 'plugins/**', '.github/workflows/guide.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guide:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: python3 tests/guide.py work
+        shell: bash
+        env:
+          LANG: en_US.UTF-8
+          PYTHONUTF8: 1
+      - run: python3 tests/launch.py
+        shell: bash
+        env:
+          PYTHONUTF8: 1
