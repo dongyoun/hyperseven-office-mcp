@@ -13,7 +13,7 @@ Claude Code, Codex 같은 AI 에이전트가 **한글(.hwp, .hwpx), 워드(.docx
 - 한컴오피스나 MS 오피스가 없어도 됩니다. 로그인과 API 키도 필요 없습니다.
 - 맥과 윈도우에서 돕니다. 리눅스판은 없습니다.
 
-MCP 서버와 명령줄은 무료 앱 [하이퍼세븐 오피스](https://hypersevenlabs.com/office?s=gh)에 들어 있습니다. 이 저장소에는 앱을 찾아 연결하는 플러그인, AI가 읽는 안내문, 예제가 있습니다.
+MCP 서버와 명령줄은 [하이퍼세븐 오피스](https://hypersevenlabs.com/office?s=gh)에 들어 있습니다. 이 저장소에는 앱을 찾아 연결하는 플러그인, AI가 읽는 안내문, 예제가 있습니다.
 
 ### AI에게 맡기기
 
@@ -89,7 +89,7 @@ An MCP server and command line that let AI agents such as Claude Code and Codex 
 
 It changes only the cells, paragraphs or fields you name and leaves the other formatting alone. It saves `.hwp` as `.hwp`. You need no Hancom Office or Microsoft Office, no sign-in and no API key. It runs on macOS and Windows. There is no Linux build.
 
-The server is inside [HyperSeven Office](https://hypersevenlabs.com/en/office?s=gh), a free app. This repository holds the plugin that finds the app, a [guide for agents](AGENTS.md) and an example.
+The server is inside [HyperSeven Office](https://hypersevenlabs.com/en/office?s=gh), a desktop app. This repository holds the plugin that finds the app, a [guide for agents](AGENTS.md) and an example.
 
 Paste this into your agent:
 

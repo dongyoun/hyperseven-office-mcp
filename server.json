@@ -3,7 +3,7 @@
   "name": "io.github.dongyoun/hyperseven-office-mcp",
   "title": "HyperSeven Office",
   "description": "Edit Korean HWP/HWPX forms, Word, Excel and PowerPoint files in place on macOS and Windows.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://hypersevenlabs.com/en/office",
   "repository": {
     "url": "https://github.com/dongyoun/hyperseven-office-mcp",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/dongyoun/hyperseven-office-mcp/releases/download/v0.1.1/hyperseven-office-mcp.mcpb",
+      "identifier": "https://github.com/dongyoun/hyperseven-office-mcp/releases/download/v0.1.2/hyperseven-office-mcp.mcpb",
       "fileSha256": "ff34f89e43705a2eea520c3dfc11e774c2f96d36bed6e3828b158229380ff653",
       "transport": {
         "type": "stdio"
