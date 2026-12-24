@@ -59,7 +59,7 @@ OFFICE="/Applications/HyperSeven Office.app/Contents/Resources/cli/hyperseven"
 
 Do not send formatting. New text takes the look that is already in that spot. If the person's file has a field (누름틀), use `{"op":"fill_field","field":"성명","text":"홍길동"}`.
 
-Look at the page pictures before you say the work is done. Text that is too long for its cell pushes the table down and can add a page.
+Look at the page pictures before you say the work is done. Text that is too long for its cell pushes the table down and can add a page. Up to version 3.5.20, a table made with `insert_table` whose rows wrap to several lines can run off the bottom of the page in HWP and HWPX files. The text stays in the file but the last rows are not drawn. If a page picture shows this, make two shorter tables instead of one.
 
 `convert` to PDF, `image` and reading a PDF start the installed app for a moment without a window. A sandbox that blocks apps stops them with `The app ended without an answer`. Ask for permission to run that one command outside the sandbox, or check the result with `read` and `outline` instead. If you could not make the page pictures, tell the person that the page layout was not checked. Do not rely on the page count that the MCP tools print: in 3.5.20 it can differ from the real one.
 
