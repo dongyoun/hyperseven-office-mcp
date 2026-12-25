@@ -1,6 +1,6 @@
-# HyperSeven Office MCP: let an AI agent fill in Word and HWP forms
+# HyperSeven Office MCP: edit HWP, HWPX, Word, Excel and PowerPoint files with an AI agent
 
-**[English](#english) | [한국어](#한국어)**
+**[English](#english) | [한국어](#한국어-한글hwphwpx-워드-엑셀-파워포인트를-ai로-고치기)**
 
 ![A blank expense report on the left and the same Word file filled in by an AI agent on the right](examples/expense-report/before-after.png)
 
@@ -63,6 +63,10 @@ On 24 December 2026 we connected version 3.5.21 to a new Codex session and gave 
 
 It took 26 seconds. The agent filled six cells, added up $950.60, compared the result with the original and looked at a picture of the page ([result](examples/expense-report/expense-report-filled.docx)). We made the form, and the person is fictional.
 
+### Example: one price change in Excel and a Hangul memo
+
+A cost sheet (.xlsx) and a Korean memo (.hwpx) both say KRW 85,000/m². On 25 December 2026 we asked a new Codex session to change the price to KRW 69,000 in both, keep the formula and save under new names. Both files came out at KRW 4,128,960. The two files and the message to paste are on [our website](https://hypersevenlabs.com/en/office?s=gh#ai-amounts). The price is a sample, not a quote.
+
 ### What it does not do
 
 - In a Word table, editing one cell can drop the link between the table and its style and change automatic column widths to fixed ones. The borders are kept on each cell. We saw this in version 3.5.22, also in the expense report above, and the built-in comparison does not report it yet. Compare how the table looks with the original.
@@ -72,7 +76,7 @@ It took 26 seconds. The agent filled six cells, added up $950.60, compared the r
 - If a font is missing, another one is used and lines can break differently. The output names the missing font.
 - The tools run on your computer, but what the agent reads goes to the AI service you use. Take care with personal data.
 
-## 한국어
+## 한국어: 한글(HWP·HWPX), 워드, 엑셀, 파워포인트를 AI로 고치기
 
 Claude Code, Codex 같은 AI 에이전트가 **한글(.hwp, .hwpx), 워드(.docx), 엑셀(.xlsx), 파워포인트(.pptx)** 파일을 한 도구로 읽고 고치게 하는 MCP 서버와 명령줄입니다. PDF는 합치고 나눌 수 있고, 앱이 있으면 읽고 저장하는 것도 됩니다.
 
@@ -129,6 +133,10 @@ claude plugin install hyperseven-office@hyperseven-office
 ```
 
 스킬만 넣으려면 `npx skills add dongyoun/hyperseven-office-mcp` 를 쓰세요.
+
+### 예제: 엑셀과 한글 금액 같이 고치기
+
+엑셀 계산표와 한글 메모에 똑같이 ㎡당 85,000원이라고 적혀 있습니다. 2026년 12월 25일에 새로 연 Codex에게 단가를 69,000원으로 바꾸고 계산식은 그대로 두라고 했더니, 두 파일 모두 4,128,960원이 됐습니다. 두 파일과 붙여 넣을 글은 [홈페이지](https://hypersevenlabs.com/office?s=gh#ai-amounts)에 있습니다. 단가는 예시라 실제 견적으로 쓸 수 없습니다.
 
 ### 예제: 출장 신청서
 
