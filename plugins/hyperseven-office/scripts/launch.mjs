@@ -65,7 +65,7 @@ if (app || (npx && enough)) {
     try { m = JSON.parse(line) } catch { return }
     if (m.id === undefined) return
     if (m.method === 'initialize')
-      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-office', version: '0.1.7' } })
+      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-office', version: '0.1.8' } })
     else if (m.method === 'tools/list')
       reply(m.id, { tools: [{ name: 'installation_status', title: 'Installation status', description: 'Says what is missing on this computer and where to get it.', inputSchema: { type: 'object', properties: {} }, annotations: { title: 'Installation status', readOnlyHint: true } }] })
     else if (m.method === 'tools/call') reply(m.id, { content: [{ type: 'text', text }] })
