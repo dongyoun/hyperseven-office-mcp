@@ -65,7 +65,7 @@ It took 26 seconds. The agent filled six cells, added up $950.60, compared the r
 
 ### Example: one price change in Excel and a Hangul memo
 
-A cost sheet (.xlsx) and a Korean memo (.hwpx) both say KRW 85,000/m². On 25 December 2026 we asked a new Codex session to change the price to KRW 69,000 in both, keep the formula and save under new names. Both files came out at KRW 4,128,960. The two files and the message to paste are on [our website](https://hypersevenlabs.com/en/office?s=gh#ai-amounts). The price is a sample, not a quote.
+A cost sheet (.xlsx) and a Korean memo (.hwpx) both say KRW 85,000/m². On 25 December 2026 we changed the price to KRW 69,000 in both with `npx hyperseven-office` 3.5.22 and saved them under new names. The formula stayed in place and both files came out at KRW 4,128,960. The two files and the message to paste are on [our website](https://hypersevenlabs.com/en/office?s=gh#ai-amounts). The price is a sample, not a quote.
 
 ### What it does not do
 
@@ -136,7 +136,7 @@ claude plugin install hyperseven-office@hyperseven-office
 
 ### 예제: 엑셀과 한글 금액 같이 고치기
 
-엑셀 계산표와 한글 메모에 똑같이 ㎡당 85,000원이라고 적혀 있습니다. 2026년 12월 25일에 새로 연 Codex에게 단가를 69,000원으로 바꾸고 계산식은 그대로 두라고 했더니, 두 파일 모두 4,128,960원이 됐습니다. 두 파일과 붙여 넣을 글은 [홈페이지](https://hypersevenlabs.com/office?s=gh#ai-amounts)에 있습니다. 단가는 예시라 실제 견적으로 쓸 수 없습니다.
+엑셀 계산표와 한글 메모에 똑같이 ㎡당 85,000원이라고 적혀 있습니다. 2026년 12월 25일에 `npx hyperseven-office` 3.5.22로 단가를 69,000원으로 바꿔 새 이름으로 저장했더니, 계산식은 그대로 남고 두 파일 모두 4,128,960원이 됐습니다. 두 파일과 붙여 넣을 글은 [홈페이지](https://hypersevenlabs.com/office?s=gh#ai-amounts)에 있습니다. 단가는 예시라 실제 견적으로 쓸 수 없습니다.
 
 ### 예제: 출장 신청서
 
