@@ -1,6 +1,6 @@
 # HyperSeven Office plugin
 
-This plugin connects Claude to HyperSeven Office, an office app for macOS and Windows. Claude can then edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file and leave the rest as it was.
+This plugin connects Claude to HyperSeven Office, an office app for macOS and Windows. Claude can then edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file without rebuilding it.
 
 ## What you need
 

@@ -1,4 +1,4 @@
-# HyperSeven Office MCP: let an AI agent fill in Word and HWP forms and keep the formatting
+# HyperSeven Office MCP: let an AI agent fill in Word and HWP forms
 
 **[English](#english) | [한국어](#한국어)**
 
@@ -8,7 +8,7 @@
 
 An MCP server, a skill and a command line that let AI agents such as Claude Code and Codex read and edit **Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx)** files with one tool. It also joins and splits PDF files, and with the desktop app it reads and saves them.
 
-- It changes only the cells, paragraphs or fields you name. The other formatting stays, and each file is saved in the format it came in.
+- It changes the cells, paragraphs or fields you name instead of rebuilding the file, and saves each file in the format it came in.
 - It compares the edited file with the original and reports what changed.
 - It prints the page count before and after an edit, so the agent notices text that overflows.
 - You need no Microsoft Office or Hancom Office, no sign-in and no API key. It runs on macOS, Windows and Linux with Node.js 20 or later.
@@ -24,6 +24,8 @@ Read https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENT
 and fill in the blanks in form.docx. Keep the original and save a new file.
 Ask me before you install anything.
 ```
+
+The same guide is at https://hypersevenlabs.com/office/agents.md and https://dongyoun.github.io/sejong/office/agents.md.
 
 ### Connect it
 
@@ -63,6 +65,7 @@ It took 26 seconds. The agent filled six cells, added up $950.60, compared the r
 
 ### What it does not do
 
+- In a Word table, editing one cell can drop the link between the table and its style and change automatic column widths to fixed ones. The borders are kept on each cell. We saw this in version 3.5.22, also in the expense report above, and the built-in comparison does not report it yet. Compare how the table looks with the original.
 - It does not run macros. Old `.doc`, `.xls` and `.ppt` files can be read but are saved in the new formats.
 - Hangul documents locked for distribution do not open.
 - Saving as PDF, reading a PDF and page pictures need the app, so they do not work on Linux. They start the app for a moment without a window. An agent's sandbox can block that on the command line. The MCP tools are not affected.
@@ -73,8 +76,8 @@ It took 26 seconds. The agent filled six cells, added up $950.60, compared the r
 
 Claude Code, Codex 같은 AI 에이전트가 **한글(.hwp, .hwpx), 워드(.docx), 엑셀(.xlsx), 파워포인트(.pptx)** 파일을 한 도구로 읽고 고치게 하는 MCP 서버와 명령줄입니다. PDF는 합치고 나눌 수 있고, 앱이 있으면 읽고 저장하는 것도 됩니다.
 
-- `.hwp` 파일의 표 칸 하나, 문단 하나만 고치고 다시 `.hwp`로 저장합니다. 나머지 서식은 건드리지 않습니다.
-- 누름틀과 표 빈칸을 채웁니다. 원본과 고친 파일을 견줘 표 구조와 스타일이 그대로인지 확인합니다.
+- `.hwp` 파일의 표 칸 하나, 문단 하나만 고치고 다시 `.hwp`로 저장합니다. 문서를 통째로 다시 쓰지 않습니다.
+- 누름틀과 표 빈칸을 채웁니다. 원본과 고친 파일을 견줘 바뀐 글을 보여 줍니다.
 - 한컴오피스나 MS 오피스가 없어도 됩니다. 로그인과 API 키도 필요 없습니다.
 - Node.js 20 이상이 있으면 맥, 윈도우, 리눅스에서 됩니다.
 
@@ -89,6 +92,8 @@ https://raw.githubusercontent.com/dongyoun/hyperseven-office-mcp/main/AGENTS.md 
 신청서.hwp 의 빈칸을 채워 줘. 원본은 그대로 두고 새 파일로 저장해.
 설치가 필요하면 먼저 나한테 물어봐.
 ```
+
+같은 안내문이 https://hypersevenlabs.com/office/agents.md 와 https://dongyoun.github.io/sejong/office/agents.md 에도 있습니다.
 
 ### 연결하기
 
@@ -144,6 +149,7 @@ npx -y hyperseven-office apply trip-form.hwp edits.json -o trip-filled.hwp  # �
 
 ### 안 되는 것
 
+- 워드 표의 칸을 고치면 표와 스타일의 연결이 풀리고, 자동이던 열 너비가 고정될 수 있습니다. 테두리는 칸마다 남습니다. 3.5.22에서 확인했고, 비교 기능은 아직 이 변화를 알려 주지 않습니다. 표 모양을 원본과 비교해 주세요.
 - 배포용 문서는 명령줄과 MCP로 열지 않습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
 - 매크로는 다루지 않습니다. 옛 형식(.doc, .xls, .ppt)은 읽어서 새 형식으로 저장합니다.
 - PDF 저장, 쪽 그림, PDF 읽기는 앱이 있어야 해서 리눅스에서는 안 됩니다. 앱을 창 없이 잠깐 켜서 처리합니다. AI의 격리 환경이 이것을 막을 수 있습니다.

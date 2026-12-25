@@ -1,6 +1,6 @@
 ---
 name: editing-office-files
-description: Edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx) files on macOS, Windows or Linux with HyperSeven Office, keeping the formatting that is already there. Covers filling in forms (한글 양식 빈칸 채우기, 누름틀), changing table cells and paragraphs, comparing with the original, and converting between HWP, HWPX, DOCX and PDF. Useful when a request names an .hwp or .hwpx file or asks to fill in or change part of an existing office file.
+description: Edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and Korean Hangul (.hwp, .hwpx) files on macOS, Windows or Linux with HyperSeven Office, without rebuilding the document. Covers filling in forms (한글 양식 빈칸 채우기, 누름틀), changing table cells and paragraphs, comparing with the original, and converting between HWP, HWPX, DOCX and PDF. Useful when a request names an .hwp or .hwpx file or asks to fill in or change part of an existing office file.
 ---
 
 # Editing office files with HyperSeven Office
@@ -103,6 +103,7 @@ npx -y hyperseven-office outline deck.pptx
 ## Limits to tell the person
 
 - `apply` writes to the file you name with `-o`. Keep the original.
+- In a Word (`.docx`) table, editing one cell can drop the link between the table and its style and fix the column widths. `office_diff` does not report this in version 3.5.22. Compare how the table looks with the original, and tell the person about the change.
 - Page breaks can differ from Hancom Office or Microsoft Office when a font is missing on this computer.
 - Documents may hold personal data. The command line works on this computer, but what `read` prints goes to the AI service you run on.
 
