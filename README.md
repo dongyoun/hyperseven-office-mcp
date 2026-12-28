@@ -70,6 +70,7 @@ A cost sheet (.xlsx) and a Korean memo (.hwpx) both say KRW 85,000/m². On 25 De
 ### What it does not do
 
 - In version 3.5.22 and earlier, editing one cell of a Word table can drop the link between the table and its style and change automatic column widths to fixed ones. The borders are kept on each cell. This happened in the expense report above, and the comparison in those versions does not report it, so compare how the table looks with the original. The app keeps the style and the widths from version 3.5.23. The npm package is still at 3.5.22 on 28 December 2026.
+- In version 3.5.22 and earlier, saving a Hangul file as HWPX, DOCX or PDF can turn on a strikethrough that the original does not have. Of 347 public Korean forms that we converted to HWPX, 16 were affected, among them the business registration form. Saving as `.hwp` is safe. Version 3.5.23 fixes it. With an earlier version, keep the file in `.hwp`, or look for struck-through text in the result.
 - It does not run macros. Old `.doc`, `.xls` and `.ppt` files can be read but are saved in the new formats.
 - Hangul documents locked for distribution do not open.
 - Saving as PDF, reading a PDF and page pictures need the app, so they do not work on Linux. They start the app for a moment without a window. An agent's sandbox can block that on the command line. The MCP tools are not affected.
@@ -159,6 +160,7 @@ npx -y hyperseven-office apply trip-form.hwp edits.json -o trip-filled.hwp  # �
 ### 안 되는 것
 
 - 3.5.22까지는 워드 표의 칸을 고치면 표와 스타일의 연결이 풀리고, 자동이던 열 너비가 고정될 수 있습니다. 테두리는 칸마다 남습니다. 비교 기능도 이 변화를 알려 주지 않으니 표 모양을 원본과 비교해 주세요. 앱은 3.5.23부터 표 스타일과 열 너비를 그대로 둡니다. npm 패키지는 2026년 12월 28일에 아직 3.5.22입니다.
+- 3.5.22까지는 한글 파일을 HWPX, DOCX, PDF로 저장할 때 원본에 없는 취소선이 켜질 수 있습니다. 공개 서식 347개를 HWPX로 바꿔 보니 사업자등록 신청서 등 16개가 그랬습니다. HWP로 저장하면 괜찮습니다. 3.5.23에서 고쳤습니다. 이전 버전으로 바꾼 파일이 있다면 원본에서 다시 저장해 주세요.
 - 배포용 문서는 명령줄과 MCP로 열지 않습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
 - 매크로는 다루지 않습니다. 옛 형식(.doc, .xls, .ppt)은 읽어서 새 형식으로 저장합니다.
 - PDF 저장, 쪽 그림, PDF 읽기는 앱이 있어야 해서 리눅스에서는 안 됩니다. 앱을 창 없이 잠깐 켜서 처리합니다. AI의 격리 환경이 이것을 막을 수 있습니다.
