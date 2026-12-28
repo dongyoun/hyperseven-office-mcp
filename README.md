@@ -69,12 +69,13 @@ A cost sheet (.xlsx) and a Korean memo (.hwpx) both say KRW 85,000/m². On 25 De
 
 ### What it does not do
 
-- In a Word table, editing one cell can drop the link between the table and its style and change automatic column widths to fixed ones. The borders are kept on each cell. We saw this in version 3.5.22, also in the expense report above, and the built-in comparison does not report it yet. Compare how the table looks with the original.
+- In version 3.5.22 and earlier, editing one cell of a Word table can drop the link between the table and its style and change automatic column widths to fixed ones. The borders are kept on each cell. This happened in the expense report above, and the comparison in those versions does not report it, so compare how the table looks with the original. The app keeps the style and the widths from version 3.5.23. The npm package is still at 3.5.22 on 28 December 2026.
 - It does not run macros. Old `.doc`, `.xls` and `.ppt` files can be read but are saved in the new formats.
 - Hangul documents locked for distribution do not open.
 - Saving as PDF, reading a PDF and page pictures need the app, so they do not work on Linux. They start the app for a moment without a window. An agent's sandbox can block that on the command line. The MCP tools are not affected.
 - If a font is missing, another one is used and lines can break differently. The output names the missing font.
 - The tools run on your computer, but what the agent reads goes to the AI service you use. Take care with personal data.
+- **What it sends.** From version 3.5.23, on a day when an AI tool or the command line uses it, it sends one message per tool: version, operating system, where it came from, how it was used, the name of the AI tool from a fixed list, and whether it is the first use of that day, week or month. It does not send documents, file names or prompts. To turn this off, create an empty file `.hyperseven/no-count` in the home folder, or set `HYPERSEVEN_NO_COUNT=1`. Details: https://hypersevenlabs.com/en/privacy
 
 ## 한국어: 한글(HWP·HWPX), 워드, 엑셀, 파워포인트를 AI로 고치기
 
@@ -157,17 +158,18 @@ npx -y hyperseven-office apply trip-form.hwp edits.json -o trip-filled.hwp  # �
 
 ### 안 되는 것
 
-- 워드 표의 칸을 고치면 표와 스타일의 연결이 풀리고, 자동이던 열 너비가 고정될 수 있습니다. 테두리는 칸마다 남습니다. 3.5.22에서 확인했고, 비교 기능은 아직 이 변화를 알려 주지 않습니다. 표 모양을 원본과 비교해 주세요.
+- 3.5.22까지는 워드 표의 칸을 고치면 표와 스타일의 연결이 풀리고, 자동이던 열 너비가 고정될 수 있습니다. 테두리는 칸마다 남습니다. 비교 기능도 이 변화를 알려 주지 않으니 표 모양을 원본과 비교해 주세요. 앱은 3.5.23부터 표 스타일과 열 너비를 그대로 둡니다. npm 패키지는 2026년 12월 28일에 아직 3.5.22입니다.
 - 배포용 문서는 명령줄과 MCP로 열지 않습니다. 만든 사람이 읽기 전용으로 묶어 둔 파일입니다.
 - 매크로는 다루지 않습니다. 옛 형식(.doc, .xls, .ppt)은 읽어서 새 형식으로 저장합니다.
 - PDF 저장, 쪽 그림, PDF 읽기는 앱이 있어야 해서 리눅스에서는 안 됩니다. 앱을 창 없이 잠깐 켜서 처리합니다. AI의 격리 환경이 이것을 막을 수 있습니다.
 - 3.5.20까지는 AI가 `insert_table`로 넣은 긴 표가 한글 파일에서 종이 밖으로 잘릴 수 있습니다. 3.5.21에서 고쳤습니다.
 - 글꼴이 없으면 다른 글꼴로 그려서 줄이 바뀔 수 있습니다. 그때는 어떤 글꼴이 없는지 알려 줍니다.
 - 명령줄은 이 컴퓨터에서 돌지만, AI가 읽은 내용은 쓰시는 AI 서비스로 갑니다. 개인정보가 든 문서는 주의하세요.
+- **보내는 것.** 3.5.23부터 AI 도구나 명령줄로 쓴 날에 도구마다 하루 한 번 버전, 운영체제, 받은 곳, 쓴 방식, 정해 둔 목록에 있는 AI 도구 이름, 그날·그 주·그 달의 첫 사용인지를 보냅니다. 문서 내용, 파일 이름, AI에게 한 말은 보내지 않습니다. 끄려면 사용자 폴더에 빈 파일 `.hyperseven/no-count`를 만들거나 `HYPERSEVEN_NO_COUNT=1`을 설정하세요. 자세한 내용은 https://hypersevenlabs.com/privacy 에 있습니다.
 
 ## Who makes this
 
-HyperSeven Labs makes the app and this repository. An AI wrote the guide and the examples here, and we ran the guide's commands with version 3.5.22: on macOS with the app, and on Windows and Linux without it ([test](.github/workflows/guide.yml)). We have not yet run the plugin on Windows with the app installed.
+HyperSeven Labs makes the app and this repository. An AI wrote the guide and the examples here, and we ran the guide's commands on macOS with the app (3.5.23), and on Windows and Linux with the npm package (3.5.22, [test](.github/workflows/guide.yml)). We have not yet run the plugin on Windows with the app installed.
 
 The files in this repository are under the MIT licence. The app and the npm package are separate, closed-source products with their own terms. Microsoft, Word, Excel, PowerPoint, 한글, HWP and other product names belong to their owners. We are not affiliated with them.
 

@@ -1,11 +1,11 @@
 # HyperSeven Office plugin
 
-This plugin connects Claude to HyperSeven Office, an office app for macOS and Windows. Claude can then edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file without rebuilding it.
+This plugin connects Claude to HyperSeven Office. Claude can then edit part of a Word, Excel, PowerPoint or Korean HWP or HWPX file without rebuilding it.
 
 ## What you need
 
-- HyperSeven Office on this computer. Get it at https://hypersevenlabs.com/en/office
-- Node.js 18 or later, which starts the connection
+- Node.js 20 or later, on macOS, Windows or Linux
+- For PDF files and page pictures, the HyperSeven Office app on macOS or Windows: https://hypersevenlabs.com/en/office
 
 ## Install
 
@@ -16,7 +16,9 @@ claude plugin install hyperseven-office@hyperseven-office
 
 ## What it runs
 
-`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. The script downloads nothing and sends nothing. If the app is missing, it says where to get it. The server runs on your computer and reads and writes the files you ask Claude to work on.
+`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. If the app is missing, it starts the npm package `hyperseven-office` with `npx`, which downloads it the first time. The script itself sends nothing. The server runs on your computer and reads and writes the files you ask Claude to work on.
+
+HyperSeven Office itself, from version 3.5.23, sends one short message a day per AI tool to say that it was used, without documents, file names or prompts. An empty file `.hyperseven/no-count` in your home folder or `HYPERSEVEN_NO_COUNT=1` turns that off.
 
 ## Try it
 
@@ -27,4 +29,4 @@ claude plugin install hyperseven-office@hyperseven-office
 
 ## Licence
 
-The files in this plugin are under the MIT licence. The HyperSeven Office app is a separate product with its own terms. Privacy: https://hypersevenlabs.com/en/privacy
+The files in this plugin are under the MIT licence. The HyperSeven Office app and the npm package are separate products with their own terms. Privacy: https://hypersevenlabs.com/en/privacy

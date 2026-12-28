@@ -18,7 +18,7 @@ Saving as PDF, reading a PDF and page pictures need the HyperSeven Office app on
 - Windows: `"%LOCALAPPDATA%\Programs\hyperseven-office\resources\cli\hyperseven.cmd"`
 - Windows, installed from the Microsoft Store: `"%USERPROFILE%\.hyperseven\hyperseven.cmd"`. The app writes this file the first time it is opened.
 
-PDF and page pictures need the app in version 3.5.20 or later. If the app is older than 3.5.21, use the npm command or ask the person to update: with the older command line, page counts can be wrong, and a long table made with `insert_table` can run off the bottom of the page in HWP and HWPX files.
+PDF and page pictures need the app in version 3.5.20 or later. If the app is older than 3.5.21, use the npm command or ask the person to update: with the older command line, page counts can be wrong, and a long table made with `insert_table` can run off the bottom of the page in HWP and HWPX files. From version 3.5.23 there is also a `diff` command, `apply` prints how much an edited table grew, and a Word table keeps its style. The npm package and the app can be at different versions, so check with `npx -y hyperseven-office --version` or the same option of the app's command line.
 
 If there is neither Node.js nor the app, tell the person where to get them: https://nodejs.org or https://hypersevenlabs.com/en/office
 
@@ -68,6 +68,10 @@ Do not send formatting. New text takes the look that is already in that spot. If
 
 `apply` prints the page count, for example `Pages: 1 → 3`. Text that is too long for its cell pushes the table down and can add a page. The count also works without the app. If it grew and the person did not ask for that, tell the person.
 
+If `apply` ends with exit code 1, at least one edit failed and the result is incomplete. Correct the edit that it names and run `apply` on the original again.
+
+From version 3.5.23, `diff form.hwp filled.hwp` lists what changed between two Hangul or Word files: text, table structure and styles.
+
 ### See the page (needs the app)
 
 With the app on this computer, save a PDF and look at the page pictures before you say the work is done:
@@ -103,8 +107,9 @@ npx -y hyperseven-office outline deck.pptx
 ## Limits to tell the person
 
 - `apply` writes to the file you name with `-o`. Keep the original.
-- In a Word (`.docx`) table, editing one cell can drop the link between the table and its style and fix the column widths. `office_diff` does not report this in version 3.5.22. Compare how the table looks with the original, and tell the person about the change.
+- In version 3.5.22 and earlier, editing one cell of a Word (`.docx`) table can drop the link between the table and its style and change automatic column widths to fixed ones. The borders are kept on each cell, and `office_diff` still answers `Table structure: same`. Compare how the table looks with the original, and tell the person about the change. Version 3.5.23 keeps the style and the widths.
 - Page breaks can differ from Hancom Office or Microsoft Office when a font is missing on this computer.
 - Documents may hold personal data. The command line works on this computer, but what `read` prints goes to the AI service you run on.
+- **What HyperSeven Office sends.** From version 3.5.23, on a day when an AI tool or the command line uses it, it sends one message per tool: version, operating system, where it came from, how it was used, the name of the AI tool from a fixed list, and whether it is the first use of that day, week or month. It does not send documents, file names or prompts. To turn this off, create an empty file `.hyperseven/no-count` in the home folder, or set `HYPERSEVEN_NO_COUNT=1`. Details: https://hypersevenlabs.com/en/privacy
 
 Contact: hypersevenlabs@gmail.com · https://hypersevenlabs.com/en/office
