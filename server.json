@@ -13,7 +13,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/dongyoun/hyperseven-office-mcp/releases/download/v0.1.9/hyperseven-office-mcp.mcpb",
-      "fileSha256": "06113423efe270d45b033efd2c1584078c2b332d96564600bd986e29a7429d96",
+      "fileSha256": "896391ff0b2ca24f509ba3dd45ffeaf74e41561fe4c793f2a49e399c4d15ec93",
       "transport": {
         "type": "stdio"
       }
